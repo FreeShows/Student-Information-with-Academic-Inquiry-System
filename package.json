@@ -1,0 +1,14 @@
+{
+  "name": "qvac-cli-chatbot",
+  "version": "1.0.0",
+  "description": "QVAC local AI service and CLI chatbot",
+  "type": "module",
+  "main": "chatbot.js",
+  "scripts": {
+    "start": "node chatbot.js",
+    "qvac:serve": "node qvac_service.js"
+  },
+  "dependencies": {
+    "@qvac/sdk": "latest"
+  }
+}

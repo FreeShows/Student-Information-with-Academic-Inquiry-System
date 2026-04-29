@@ -1,0 +1,143 @@
+Student Academic Inquiry System
+Features, Functions, and System Flow
+
+==================================================
+1) SYSTEM ROLES
+==================================================
+- student
+- professor
+- admin
+
+==================================================
+2) CORE FEATURES AND FUNCTIONS
+==================================================
+
+Authentication and Access Control
+- Username/password login
+- Session-based authentication
+- Role-based page authorization
+- Admin 2FA (TOTP) support
+- Logout clears active session
+
+Student Features
+- Dashboard
+  - GPA summary
+  - Pending requests count
+  - Next class and announcements indicators
+- Academic Inquiry
+  - Grade table and GPA
+  - Filters:
+    - Semester: First Sem, Second Sem
+    - Term: Midterm, Finals
+  - Performance analytics/charts
+- Schedule
+  - Weekly calendar/timeline view
+  - Tabular schedule view
+  - Clean time format (HH:MM - HH:MM)
+  - Conflict detection for overlapping classes
+  - AI schedule checker
+  - Send schedule to email
+- Requests
+  - Submit request
+  - Track request status and history
+- Announcements
+  - View audience-targeted announcements
+- AI Chatbot
+  - OpenAI-powered assistance
+
+Professor Features
+- Dashboard with class and request metrics
+- Grade Management
+  - Add/update grades by:
+    - Semester (First Sem / Second Sem)
+    - Term (Midterm / Finals)
+- Requests review and decision handling
+- Announcements posting
+- Schedule view
+
+Admin Features
+- Dashboard with system-wide KPIs
+- Admin Console
+  - Create users
+  - Reset user passwords
+  - Delete users
+  - CSV export for key data
+- Announcement management and broadcast
+- Full request oversight
+
+Email and Notification Functions
+- Announcement auto-email broadcast
+- Request status email updates
+- Schedule email delivery
+- Multi-provider support (Resend/Gmail fallback)
+
+==================================================
+3) SYSTEM FLOW (END-TO-END)
+==================================================
+
+Phase 1: Access and Identity
+1. User opens app.
+2. User signs in with credentials.
+3. If required, admin completes 2FA verification.
+4. User enters role-appropriate interface.
+
+Phase 2: Academic Operations
+Student path:
+1. View Dashboard KPIs.
+2. Open Academic Inquiry for grades by semester/term.
+3. Open Schedule:
+   - view weekly classes
+   - review conflict status
+   - optionally run AI analysis
+   - optionally email schedule
+4. Submit requests when needed.
+5. Read announcements.
+
+Professor path:
+1. View Dashboard.
+2. Use Grade Management to encode/update grades.
+3. Review and process requests.
+4. Post announcements for students.
+
+Admin path:
+1. Monitor system metrics.
+2. Manage users in Admin Console.
+3. Oversee requests and announcements.
+4. Export CSV reports.
+
+Phase 3: Request Decision Lifecycle
+1. Student submits request (status = pending).
+2. Professor/Admin reviews and updates status.
+3. Allowed transitions:
+   - pending -> in_review | approved | rejected
+   - in_review -> pending | approved | rejected
+   - approved/rejected are terminal
+4. Rejected requests require a reason.
+5. Student receives email update.
+
+Phase 4: Governance and Reporting
+1. Admin maintains users and operational data.
+2. CSV exports support audits/reporting.
+3. Standardized academic periods keep analytics consistent.
+
+==================================================
+4) DATA ALIGNMENT RULES
+==================================================
+- Grade period labels must follow:
+  - First Sem - Midterm
+  - First Sem - Finals
+  - Second Sem - Midterm
+  - Second Sem - Finals
+- Schedules should not overlap within the same day.
+- Request lifecycle transitions must follow allowed states.
+- Announcement audience must be defined at publish time.
+
+==================================================
+5) MODULE ALIGNMENT SUMMARY
+==================================================
+- Grade Management updates Academic Inquiry and Dashboard outcomes.
+- Student schedule is derived from enrolled/graded subjects.
+- Requests integrate with email notifications for status updates.
+- Announcements integrate in-app visibility with optional broadcast.
+- Admin Console centralizes governance and exports.
+
